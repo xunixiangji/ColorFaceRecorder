@@ -29,7 +29,14 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: 打包成未签名 IPA
+      - name: Ad-hoc 签名（提升巨魔/TrollStore 兼容性）
+        run: |
+          codesign --force --sign - --timestamp=none --deep \
+            "$RUNNER_TEMP/ColorFaceRecorder.xcarchive/Products/Applications/ColorFaceRecorder.app"
+          codesign -dvv \
+            "$RUNNER_TEMP/ColorFaceRecorder.xcarchive/Products/Applications/ColorFaceRecorder.app" || true
+
+      - name: 打包成 IPA
         run: |
           mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$RUNNER_TEMP/ColorFaceRecorder.xcarchive/Products/Applications/ColorFaceRecorder.app" "$RUNNER_TEMP/Payload/"
