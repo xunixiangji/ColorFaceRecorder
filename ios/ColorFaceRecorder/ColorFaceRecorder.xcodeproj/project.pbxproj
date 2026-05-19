@@ -15,6 +15,7 @@
 		1C0000000000000000000006 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000006 /* PlayerView.swift */; };
 		1C0000000000000000000007 /* VideoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000007 /* VideoStore.swift */; };
 		1C0000000000000000000008 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000008 /* Toast.swift */; };
+		1C0000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000009 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +28,7 @@
 		1B0000000000000000000006 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
 		1B0000000000000000000007 /* VideoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoStore.swift; sourceTree = "<group>"; };
 		1B0000000000000000000008 /* Toast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toast.swift; sourceTree = "<group>"; };
+		1B0000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +69,7 @@
 				1B0000000000000000000006 /* PlayerView.swift */,
 				1B0000000000000000000007 /* VideoStore.swift */,
 				1B0000000000000000000008 /* Toast.swift */,
+				1B0000000000000000000009 /* Assets.xcassets */,
 			);
 			path = ColorFaceRecorder;
 			sourceTree = "<group>";
@@ -129,6 +132,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C0000000000000000000009 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -203,11 +207,13 @@
 		1A000000000000000000000E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "三色测试";
 				INFOPLIST_KEY_NSCameraUsageDescription = "需要使用相机进行人脸视频录制";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要使用麦克风录制视频声音";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要将录制的视频保存到相册";
@@ -231,11 +237,13 @@
 		1A000000000000000000000F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "三色测试";
 				INFOPLIST_KEY_NSCameraUsageDescription = "需要使用相机进行人脸视频录制";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要使用麦克风录制视频声音";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要将录制的视频保存到相册";
