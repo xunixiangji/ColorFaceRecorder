@@ -1,0 +1,10 @@
+# 原始 APK 与逆向分析产物，无需上传（GitHub 只需 iOS 工程即可编译）
+3.apk
+extracted/
+decompiled/
+
+# Xcode / macOS
+.DS_Store
+xcuserdata/
+build/
+*.xcuserstate

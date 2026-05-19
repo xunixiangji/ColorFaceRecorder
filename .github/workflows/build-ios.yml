@@ -1,0 +1,45 @@
+name: Build iOS (unsigned IPA)
+
+# 在 GitHub 的 macOS 服务器上自动编译，产物为「未签名 IPA」，可在 Actions 里下载。
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:        # 也可在 GitHub 网页上手动点击运行
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 选择 Xcode 版本
+        run: sudo xcode-select -switch /Applications/Xcode_15.4.app
+
+      - name: 编译并归档（不签名）
+        run: |
+          xcodebuild \
+            -project ios/ColorFaceRecorder/ColorFaceRecorder.xcodeproj \
+            -scheme ColorFaceRecorder \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/ColorFaceRecorder.xcarchive" \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: 打包成未签名 IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/ColorFaceRecorder.xcarchive/Products/Applications/ColorFaceRecorder.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          zip -r ColorFaceRecorder-unsigned.ipa Payload
+          ls -lh ColorFaceRecorder-unsigned.ipa
+
+      - name: 上传 IPA 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ColorFaceRecorder-unsigned-ipa
+          path: ${{ runner.temp }}/ColorFaceRecorder-unsigned.ipa
+          retention-days: 30
