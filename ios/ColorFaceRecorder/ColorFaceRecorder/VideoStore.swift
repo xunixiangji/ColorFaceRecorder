@@ -44,6 +44,11 @@ enum VideoStore {
         return sorted.map { VideoItem(url: $0, duration: durationString(for: $0)) }
     }
 
+    /// 删除某个录像文件。
+    static func delete(_ item: VideoItem) {
+        try? FileManager.default.removeItem(at: item.url)
+    }
+
     /// 读取视频时长并格式化为 HH:MM:SS（对应 Android getVideoDuration + formatDuration）。
     static func durationString(for url: URL) -> String {
         let asset = AVURLAsset(url: url)

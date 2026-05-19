@@ -64,14 +64,18 @@ struct RecordView: View {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 22, weight: .semibold))
                             .foregroundColor(.white)
-                            .frame(width: 44, height: 44)
+                            .frame(width: 56, height: 56)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                     Spacer()
                 }
                 Spacer()
             }
+            .zIndex(10)
         }
         .navigationBarBackButtonHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
         .toast(toast)
         .onReceive(timer) { _ in
             colorIndex = (colorIndex + 1) % colors.count
