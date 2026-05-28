@@ -8,9 +8,11 @@ import SwiftUI
 struct ColorFaceRecorderApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
+            // NavigationView 兼容 iOS 15；.stack 防止 iPad 上变成 split view
+            NavigationView {
                 HomeView()
             }
+            .navigationViewStyle(.stack)
         }
     }
 }

@@ -75,7 +75,7 @@ struct RecordView: View {
             .zIndex(10)
         }
         .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarHidden(true)
         .toast(toast)
         .onReceive(timer) { _ in
             colorIndex = (colorIndex + 1) % colors.count

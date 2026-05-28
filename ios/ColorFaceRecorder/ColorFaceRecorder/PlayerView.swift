@@ -39,7 +39,7 @@ struct PlayerView: View {
             .zIndex(10)
         }
         .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarHidden(true)
         .onAppear { player.play() }                 // setPlayWhenReady(true)
         .onDisappear { player.pause() }             // onPause -> player.pause()
     }

@@ -1,7 +1,6 @@
 import SwiftUI
 import AVFoundation
 
-// 对应 Android MainActivity / HomeScreen（Jetpack Compose）。
 struct HomeView: View {
     @StateObject private var toast = ToastCenter()
 
@@ -13,7 +12,10 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 0) {
 
-            // 「开始」按钮：水平居中，上下外边距 20（对应 activity_main 的 Button）
+            // 隐藏的 NavigationLink 负责跳录制页（iOS 15 兼容写法）
+            NavigationLink(isActive: $goRecord) { RecordView() } label: { EmptyView() }
+                .hidden()
+
             Button("开始") {
                 requestPermissionsThenRecord()
             }
@@ -21,7 +23,6 @@ struct HomeView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
 
-            // 「录制列表」标题：仅在有录像时显示（对应 visibility=gone -> 有数据才显示）
             if !videos.isEmpty {
                 HStack {
                     Text("录制列表")
@@ -32,7 +33,8 @@ struct HomeView: View {
 
                 List {
                     ForEach(videos) { item in
-                        NavigationLink(value: item) {
+                        // 直接在行内嵌 NavigationLink（iOS 15 兼容，不用 navigationDestination）
+                        NavigationLink(destination: PlayerView(url: item.url)) {
                             HStack {
                                 Image(systemName: "play.circle.fill")
                                     .foregroundColor(.accentColor)
@@ -41,7 +43,7 @@ struct HomeView: View {
                                 Spacer()
                             }
                         }
-                        // 左滑出现「删除」（红色），点后二次确认，防误删
+                        // 左滑删除（iOS 15+）
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button(role: .destructive) {
                                 pendingDelete = item
@@ -60,16 +62,8 @@ struct HomeView: View {
         .padding(.horizontal, 15)
         .background(Color.white.ignoresSafeArea())
         .toast(toast)
-        // 进入页面时刷新列表（对应 Lifecycle.ON_RESUME 刷新 videoList）
         .onAppear { videos = VideoStore.listVideos() }
-        .navigationDestination(isPresented: $goRecord) {
-            RecordView()
-        }
-        .navigationDestination(for: VideoItem.self) { item in
-            PlayerView(url: item.url)
-        }
-        // Android 原应用没有顶部标题栏，这里也隐藏，保持一致并避免遮挡
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarHidden(true)   // iOS 15 兼容；替代 .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog("删除这个录像?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("删除", role: .destructive) {
                 if let item = pendingDelete { performDelete(item) }
@@ -85,7 +79,6 @@ struct HomeView: View {
         toast.show("已删除")
     }
 
-    // 对应 hasPermissions + permissionsLauncher：相机 + 麦克风权限。
     private func requestPermissionsThenRecord() {
         requestAccess(.video) { camOK in
             requestAccess(.audio) { micOK in
